@@ -21,7 +21,7 @@ The container root disk is almost full and is lost when the container is
 rebuilt, so the toolchain lives in the workspace mount:
 
 ```
-plotbot3_ws/.toolchains/
+colcon_ws/.toolchains/
 ├── rustup/          RUSTUP_HOME (stable + esp toolchains)
 ├── cargo/           CARGO_HOME  (cargo, rustup, espup, espflash binaries)
 ├── tmp/             TMPDIR (/tmp is mounted noexec in the container)
@@ -33,7 +33,7 @@ plotbot3_ws/.toolchains/
 Use it:
 
 ```bash
-source /media/asus/backup/zzzzz/ros2/b_robotized/workspaces/plotbot3_ws/.toolchains/env.sh
+source colcon_ws/.toolchains/env.sh
 ```
 
 Optionally add that line to `~/.bashrc`.
@@ -41,7 +41,7 @@ Optionally add that line to `~/.bashrc`.
 ### Reinstall from scratch
 
 ```bash
-WS=/media/asus/backup/zzzzz/ros2/b_robotized/workspaces/plotbot3_ws
+WS=colcon_ws
 TC=$WS/.toolchains
 mkdir -p $TC/tmp
 export RUSTUP_HOME=$TC/rustup CARGO_HOME=$TC/cargo TMPDIR=$TC/tmp
